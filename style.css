@@ -59,3 +59,12 @@ body.dark-theme .navbar {
 body.dark-theme .hero {
     background: linear-gradient(135deg, #020617, #1E293B);
 }
+/* Boutons d'action */
+.btn-primary {
+    background-color: #0284C7;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
