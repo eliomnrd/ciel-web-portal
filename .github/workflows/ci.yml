@@ -1,9 +1,9 @@
 name: Validation Continue CielTech Web
 on:
   push:
-    branches: ["main"]
+    branches: [ "main" ]
   pull_request:
-    branches: ["main"]
+    branches: [ "main" ]
 jobs:
   audit-qualite:
     runs-on: ubuntu-latest
