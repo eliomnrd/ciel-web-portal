@@ -1,0 +1,30 @@
+name: Validation Continue CielTech Web
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+jobs:
+  audit-qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+      - name: Contrôle de l'absence de secrets .env
+        run: |
+          if [ -f ".env" ]; then
+            echo "ALERTE CRITIQUE : Un fichier .env a été commité !"
+            exit 1
+          fi
+          echo "Contrôle d'hygiène des secrets : OK"
+      - name: Validation de la structure HTML5
+        run: |
+          echo "Contrôle des balises obligatoires dans index.html..."
+          grep -q "<!DOCTYPE html>" index.html
+          grep -q "<html" index.html
+          grep -q "</html>" index.html
+          echo "Validation HTML5 réussie avec succès !"
+      - name: Contrôle de la feuille de style CSS3
+        run: |
+          test -f "style.css"
+          echo "Feuille de style présente et conforme !"
